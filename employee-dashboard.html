@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Dashboard | Dayflow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="employee.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Employee Dashboard</h2>
+
+  <!-- PROFILE -->
+  <div class="card">
+    <h3>Profile</h3>
+    <p><strong>Name:</strong> <span id="name">Ayan Malek</span></p>
+    <p><strong>Role:</strong> <span id="role">AI Engineering</span></p>
+    <p><strong>Salary:</strong> ₹<span id="salary">100000</span></p>
+  </div>
+
+  <!-- ATTENDANCE -->
+  <div class="card">
+    <h3>Attendance Summary</h3>
+    <table>
+      <tr><th>Date</th><th>Status</th></tr>
+      <tr><td>01 Sep</td><td>Present</td></tr>
+      <tr><td>02 Sep</td><td>Absent</td></tr>
+    </table>
+  </div>
+
+  <button class="btn primary" onclick="checkIn()">Check In</button>
+  <button class="btn secondary" onclick="checkOut()">Check Out</button>
+
+  <!-- APPLY LEAVE -->
+  <div class="card">
+    <h3>Apply Leave</h3>
+
+    <form id="leaveForm">
+      <select id="leaveType" required>
+        <option value="">Select Leave Type</option>
+        <option>Sick Leave</option>
+        <option>Casual Leave</option>
+        <option>Paid Leave</option>
+      </select>
+
+      <input type="date" id="startDate" required>
+      <input type="date" id="endDate" required>
+
+      <textarea id="reason" placeholder="Reason for leave" required></textarea>
+
+      <button type="submit" class="btn secondary">Submit Leave</button>
+    </form>
+
+    <!-- ✅ SUCCESS MESSAGE -->
+    <p id="leaveMessage" style="color: green; font-weight: bold; margin-top: 10px;"></p>
+  </div>
+
+  <!-- LEAVE STATUS -->
+  <div class="card">
+    <h3>Leave Status</h3>
+    <ul id="leaveStatus">
+      <li>No leave data</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+/* 🔴 CHANGE THIS IP IF BACKEND IP CHANGES */
+const API = "http://10.98.235.145:5000";
+
+/* -------- LOAD PROFILE -------- */
+async function loadProfile() {
+  const res = await fetch(API + "/profile", { credentials: "include" });
+
+  if (!res.ok) {
+    alert("Session expired. Please login again.");
+    window.location.href = "login1.html";
+    return;
+  }
+
+  const user = await res.json();
+  document.getElementById("name").innerText = user.name;
+  document.getElementById("role").innerText = user.role;
+}
+
+/* -------- LOAD SALARY -------- */
+async function loadSalary() {
+  const res = await fetch(API + "/payroll/view", { credentials: "include" });
+  const data = await res.json();
+  document.getElementById("salary").innerText = data.salary ?? "N/A";
+}
+
+/* -------- ATTENDANCE -------- */
+async function checkIn() {
+  await fetch(API + "/attendance/checkin", {
+    method: "POST",
+    credentials: "include"
+  });
+  alert("Checked in successfully");
+}
+
+async function checkOut() {
+  await fetch(API + "/attendance/checkout", {
+    method: "POST",
+    credentials: "include"
+  });
+  alert("Checked out successfully");
+}
+
+/* -------- APPLY LEAVE -------- */
+document.getElementById("leaveForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const start_date = document.getElementById("startDate").value;
+  const end_date = document.getElementById("endDate").value;
+  const reason = document.getElementById("reason").value;
+
+  await fetch(API + "/leave/apply", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ start_date, end_date, reason })
+  });
+
+  document.getElementById("leaveMessage").innerText =
+    "Application is applied for job leave";
+
+  document.getElementById("leaveForm").reset();
+});
+
+/* -------- INIT -------- */
+loadProfile();
+loadSalary();
+</script>
+
+</body>
+</html>

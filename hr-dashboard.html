@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HR Dashboard | Dayflow</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="hr.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>HR Dashboard</h2>
+
+  <!-- SUMMARY CARDS -->
+  <div class="card-grid">
+    <div class="card">
+      <h3>Total Employees</h3>
+      <p class="count">2</p>
+    </div>
+
+    <div class="card">
+      <h3>Attendance Alerts</h3>
+      <p>0 employees flagged</p>
+    </div>
+
+    <div class="card">
+      <h3>Pending Leaves</h3>
+      <p>1 requests</p>
+    </div>
+  </div>
+
+  <!-- EMPLOYEE LIST -->
+  <div class="card">
+    <h3>Employee List</h3>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Department</th>
+        <th>Salary</th>
+      </tr>
+      <tr>
+        <td>Ayan Malek</td>
+        <td>Software Developer</td>
+        <td>IT</td>
+        <td>₹1,00,000</td>
+      </tr>
+      <tr>
+        <td>Sara Solanki</td>
+        <td>HR Executive</td>
+        <td>HR</td>
+        <td>₹45,000</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ATTENDANCE OVERVIEW -->
+  <div class="card">
+    <h3>Attendance Overview</h3>
+    <table>
+      <tr>
+        <th>Employee</th>
+        <th>Present</th>
+        <th>Absent</th>
+        <th>Late</th>
+      </tr>
+      <tr>
+        <td>Ayan Malek</td>
+        <td>22</td>
+        <td>2</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td>Sara Solanki</td>
+        <td>24</td>
+        <td>0</td>
+        <td>0</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- LEAVE APPROVAL -->
+  <div class="card">
+    <h3>Leave Approval</h3>
+
+    <div class="leave-item">
+      <div>
+        <strong>Ayan Malek</strong><br>
+        Sick Leave (13 Jan – 15 Jan)
+      </div>
+      <div class="actions">
+        <button class="btn success">Approve</button>
+        <button class="btn danger">Reject</button>
+      </div>
+    </div>
+
+    <div class="leave-item">
+      <div>
+        <strong>Sara Solanki</strong><br>
+        Casual Leave (05 Jan)
+      </div>
+      <div class="actions">
+        <button class="btn success">Approve</button>
+        <button class="btn danger">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYROLL -->
+  <div class="card">
+    <h3>Payroll (Read Only)</h3>
+    <table>
+      <tr>
+        <th>Employee</th>
+        <th>Role</th>
+        <th>Salary</th>
+      </tr>
+      <tr>
+        <td>Ayan Malek</td>
+        <td>Software Developer</td>
+        <td>₹1,00,000</td>
+      </tr>
+      <tr>
+        <td>Sara Solanki</td>
+        <td>HR Executive</td>
+        <td>₹45,000</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ANALYTICS -->
+  <div class="card-grid">
+    <div class="card">
+      <h3>Attendance Chart</h3>
+      <div class="chart-placeholder">
+        Chart Placeholder
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>AI Insights</h3>
+      <div class="risk high">High Risk – 0 Employees</div>
+      <div class="risk medium">Medium Risk – 1 Employees</div>
+      <div class="risk low">Low Risk – 1 Employees</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
